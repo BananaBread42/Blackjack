@@ -1,25 +1,82 @@
+
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Black Jack</title>
-        <link rel="stylesheet" href="blackjack.css">
-        <script src="blackjack.js"></script>
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <body>
-        <h2>Dealer: <span id="dealer-sum"></span></h2>
-        <div id="dealer-cards">
-            <img id="hidden" src="./cards/BACK.png">
+    <title>Cranked To 11 - Blackjack</title>
+
+    <link rel="stylesheet" href="blackjack.css">
+    <script src="blackjack.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Restart button on the left -->
+    <button id="restart" title="Restart Game">↻</button>
+
+    <h1 class="game-title">CRANKED TO 11</h1>
+    <p class="subtitle">NO LIMITS. NO MERCY. HIT 21.</p>
+
+    <!-- Money display -->
+    <div class="money-container">
+
+        <div class="money-box">
+            <h3>YOUR MONEY</h3>
+            <p>£<span id="your-money">1000</span></p>
         </div>
 
-        <h2>You: <span id="your-sum"></span></h2>
-        <div id="your-cards"></div>
+        <div class="money-box">
+            <h3>DEALER'S MONEY</h3>
+            <p>£<span id="dealer-money">1000</span></p>
+        </div>
 
-        <br>
-        <button id="hit">Hit</button>
-        <button id="stay">Stay</button>
-        <p id="results"></p>
-    </body>
+    </div>
+
+    <!-- Betting area -->
+    <div class="betting-area">
+
+        <h2>PLACE YOUR BET</h2>
+
+        <div class="bet-input">
+            <span>£</span>
+            <input
+                type="number"
+                id="bet-amount"
+                min="1"
+                max="1000"
+                value="100"
+                step="1"
+            >
+        </div>
+
+        <button id="deal">DEAL CARDS</button>
+
+        <p id="bet-message">Choose your bet to start!</p>
+
+    </div>
+
+    <!-- Dealer -->
+    <h2>DEALER: <span id="dealer-sum"></span></h2>
+
+    <div id="dealer-cards"></div>
+
+    <!-- Player -->
+    <h2>YOU: <span id="your-sum"></span></h2>
+
+    <div id="your-cards"></div>
+
+    <!-- Hit and Stay -->
+    <div class="buttons">
+        <button id="hit" disabled>HIT</button>
+        <button id="stay" disabled>STAY</button>
+    </div>
+
+    <!-- Results -->
+    <h2 id="results"></h2>
+
+    <p class="footer">CRANK IT UP. PLAY YOUR HAND.</p>
+
+</body>
 </html>
