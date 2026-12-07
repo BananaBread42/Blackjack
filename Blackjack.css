@@ -1,47 +1,254 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Roboto:wght@400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Roboto:wght@400;700&display=swap');
 
 * {
     box-sizing: border-box;
 }
 
 body {
-    font-family: 'Roboto', Arial, sans-serif;
-    text-align: center;
-    background: radial-gradient(circle, #351010, #100707 75%);
-    color: white;
-    min-height: 100vh;
     margin: 0;
-    padding: 20px 70px;
+    min-height: 100vh;
+    background: radial-gradient(
+        circle at center,
+        #3b0808 0%,
+        #170303 55%,
+        #080000 100%
+    );
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    text-align: center;
+}
+
+.game-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 75px 15px 40px;
 }
 
 /* Title */
 
 .game-title {
     font-family: 'Black Ops One', cursive;
-    font-size: clamp(35px, 7vw, 65px);
-    color: #ff3030;
-    text-shadow: 0 0 10px red, 0 0 25px #ff4500;
+    font-size: clamp(38px, 7vw, 75px);
+    color: #ff2424;
+    text-shadow:
+        0 0 10px #ff0000,
+        0 0 25px #a00000;
     margin: 10px 0 0;
-    animation: titleGlow 2s infinite alternate;
 }
 
 .subtitle {
-    color: #ffb52e;
-    font-weight: bold;
+    color: #ffb0a0;
     letter-spacing: 4px;
     font-size: 13px;
-    margin-bottom: 30px;
+    margin-top: 5px;
 }
 
-@keyframes titleGlow {
+/* Back to homepage button */
+
+.back-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 20;
+
+    color: white;
+    background: linear-gradient(135deg, #ff2929, #8b0000);
+    padding: 12px 18px;
+    border-radius: 8px;
+
+    font-family: 'Black Ops One', cursive;
+    font-size: 13px;
+    text-decoration: none;
+
+    box-shadow: 0 0 12px #a00000;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 22px #ff2424;
+}
+
+/* Money display */
+
+.money-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 30px auto;
+    flex-wrap: wrap;
+}
+
+.money-box {
+    background: #170b0b;
+    border: 2px solid #9b1717;
+    border-radius: 12px;
+    padding: 12px 35px;
+    min-width: 190px;
+    box-shadow: 0 0 15px #6d0000;
+}
+
+.money-box h3 {
+    color: #ff7777;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.money-box p {
+    color: #39ff83;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 10px 0 0;
+}
+
+/* Betting section */
+
+.betting-area {
+    margin: 25px auto;
+    padding: 20px;
+    max-width: 420px;
+    background: #160707;
+    border: 1px solid #8e1717;
+    border-radius: 12px;
+}
+
+.betting-area h2 {
+    color: #ff5555;
+    font-family: 'Black Ops One', cursive;
+}
+
+.bet-input {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px;
+    gap: 8px;
+}
+
+.bet-input span {
+    color: #39ff83;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.bet-input input {
+    width: 130px;
+    padding: 10px;
+    font-size: 18px;
+    text-align: center;
+    background: #080000;
+    color: white;
+    border: 2px solid #a51b1b;
+    border-radius: 7px;
+}
+
+#bet-message {
+    color: #ffaaaa;
+    min-height: 20px;
+}
+
+/* Buttons */
+
+button {
+    font-family: 'Black Ops One', cursive;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 25px;
+    margin: 8px;
+    color: white;
+    background: linear-gradient(135deg, #ff2929, #8b0000);
+    box-shadow: 0 0 12px #a00000;
+    transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+    transform: scale(1.06);
+    box-shadow: 0 0 22px #ff2424;
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+#deal {
+    font-size: 18px;
+    padding: 14px 35px;
+}
+
+/* Cards */
+
+.cards-area {
+    margin-top: 35px;
+}
+
+.cards-area h2 {
+    color: #ff5555;
+    font-family: 'Black Ops One', cursive;
+    letter-spacing: 2px;
+}
+
+.card-row {
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 25px;
+}
+
+.card-row img {
+    width: 100px;
+    max-width: 20vw;
+    height: auto;
+    border-radius: 7px;
+    box-shadow: 0 5px 15px #000;
+    animation: cardDeal 0.35s ease-out;
+}
+
+@keyframes cardDeal {
     from {
-        text-shadow: 0 0 8px red;
+        opacity: 0;
+        transform: translateY(-25px) rotate(-5deg);
     }
 
     to {
-        text-shadow: 0 0 15px red, 0 0 35px orange;
+        opacity: 1;
+        transform: translateY(0) rotate(0);
     }
+}
+
+/* Hit and stay */
+
+.buttons {
+    margin: 20px;
+}
+
+.buttons button {
+    font-size: 20px;
+    min-width: 120px;
+}
+
+/* Results */
+
+#results {
+    color: #ffcc66;
+    font-family: 'Black Ops One', cursive;
+    font-size: 27px;
+    min-height: 35px;
+    text-shadow: 0 0 10px #ff6600;
+}
+
+.footer {
+    color: #a65c5c;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-top: 35px;
 }
 
 /* Restart button */
@@ -51,230 +258,53 @@ body {
     left: 15px;
     top: 50%;
     transform: translateY(-50%);
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    border: 2px solid #ff3030;
-    background: #240707;
-    color: white;
-    font-size: 38px;
-    cursor: pointer;
-    transition: 0.3s;
-    z-index: 10;
-}
-
-#restart:hover {
-    background: red;
-    transform: translateY(-50%) rotate(180deg);
-    box-shadow: 0 0 20px red;
-}
-
-/* Money section */
-
-.money-container {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    margin: 25px auto;
-    flex-wrap: wrap;
-}
-
-.money-box {
-    background: #200b0b;
-    border: 2px solid #9e2828;
-    border-radius: 12px;
-    padding: 12px 35px;
-    min-width: 190px;
-    box-shadow: 0 0 12px #500b0b;
-}
-
-.money-box h3 {
-    color: #ffb52e;
-    font-size: 14px;
-    margin: 0;
-}
-
-.money-box p {
-    color: #55ff85;
-    font-size: 28px;
-    font-weight: 900;
-    margin: 8px 0 0;
-}
-
-/* Betting area */
-
-.betting-area {
-    background: #200b0b;
-    border: 2px solid #e32626;
-    border-radius: 12px;
-    max-width: 380px;
-    margin: 25px auto;
-    padding: 18px;
-    box-shadow: 0 0 15px #7b1515;
-}
-
-.betting-area h2 {
-    margin-top: 0;
-    color: #ffb52e;
-}
-
-.bet-input {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin: 15px;
-    font-size: 25px;
-    font-weight: bold;
-    color: #55ff85;
-}
-
-#bet-amount {
-    width: 130px;
-    padding: 10px;
-    border-radius: 6px;
-    border: 2px solid orange;
-    background: #100707;
-    color: white;
-    font-size: 20px;
-    text-align: center;
-}
-
-/* General buttons */
-
-button {
-    font-family: 'Roboto', Arial, sans-serif;
-}
-
-#deal, #hit, #stay {
-    border: none;
-    border-radius: 8px;
-    padding: 15px 25px;
-    font-size: 18px;
-    font-weight: 900;
-    color: white;
-    cursor: pointer;
-    transition: 0.2s;
-    margin: 8px;
-}
-
-#deal {
-    background: #bd7916;
-    box-shadow: 0 0 12px orange;
-}
-
-#hit {
-    background: #e32626;
-    box-shadow: 0 0 12px #ff3030;
-}
-
-#stay {
-    background: #e87918;
-    box-shadow: 0 0 12px orange;
-}
-
-#deal:hover:not(:disabled),
-#hit:hover:not(:disabled),
-#stay:hover:not(:disabled) {
-    transform: scale(1.08);
-    filter: brightness(1.3);
-}
-
-button:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-    box-shadow: none;
-}
-
-/* Card headings */
-
-h2 {
-    color: #ffb52e;
-    text-transform: uppercase;
-    text-shadow: 0 0 8px orange;
-    margin-top: 25px;
-}
-
-/* Playing cards */
-
-#dealer-cards img,
-#your-cards img {
-    height: 175px;
-    width: 125px;
-    margin: 5px;
-    border-radius: 8px;
-    box-shadow: 0 0 12px black;
-    animation: cardAppear 0.5s ease;
-}
-
-@keyframes cardAppear {
-    from {
-        opacity: 0;
-        transform: translateY(-20px) scale(0.8);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* Results */
-
-#results {
-    font-family: 'Black Ops One', cursive;
+    width: 50px;
+    height: 50px;
+    padding: 0;
     font-size: 30px;
-    color: #ffcc33;
-    text-shadow: 0 0 12px orange;
-    margin-top: 25px;
-}
-
-#bet-message {
-    color: #ffcc66;
-    font-size: 14px;
-}
-
-/* Footer */
-
-.footer {
-    color: #884444;
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-top: 40px;
+    border-radius: 50%;
+    z-index: 10;
 }
 
 /* Mobile layout */
 
 @media (max-width: 600px) {
 
-    body {
-        padding: 15px 55px;
+    .game-container {
+        width: 100%;
+        padding: 85px 8px 30px;
+    }
+
+    .subtitle {
+        letter-spacing: 2px;
+        font-size: 10px;
+    }
+
+    .money-box {
+        min-width: 135px;
+        padding: 12px;
+    }
+
+    .card-row img {
+        width: 75px;
+    }
+
+    .back-button {
+        top: 10px;
+        left: 10px;
+        font-size: 10px;
+        padding: 10px 12px;
     }
 
     #restart {
         left: 5px;
         width: 40px;
         height: 40px;
-        font-size: 27px;
+        font-size: 23px;
     }
 
-    #dealer-cards img,
-    #your-cards img {
-        width: 85px;
-        height: 119px;
-        margin: 3px;
-    }
-
-    .money-box {
-        min-width: 145px;
-        padding: 10px;
-    }
-
-    .subtitle {
-        letter-spacing: 2px;
-    }
-
-    #results {
-        font-size: 22px;
+    .betting-area {
+        margin-left: 45px;
+        margin-right: 10px;
     }
 }
